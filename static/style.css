@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; }
+body { max-width: 42rem; margin: 0 auto; padding: 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }
+header a { font-weight: 700; text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; }
