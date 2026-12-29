@@ -1,5 +1,8 @@
 base_url = "https://transab.org"
-title = "TransAB"
+title = "Trans Advice Bureau"
 default_language = "en"
 compile_sass = false
 build_search_index = false
+
+[extra]
+source_url = "https://github.com/transab-org/web/blob/main"

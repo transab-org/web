@@ -7,9 +7,15 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header><a href="/">{{ config.title }}</a></header>
+  <header><a href="/"><img src="/logo.svg" alt="Trans AB" width="340" height="86"></a></header>
   <main>
 {% block content %}{% endblock content %}
   </main>
+  <hr />
+{% if page is defined %}
+  <footer><a href="{{ config.extra.source_url }}/content/{{ page.relative_path }}"><code>content/{{ page.relative_path }}</code></a></footer>
+{% elif section is defined %}
+  <footer><a href="{{ config.extra.source_url }}/content/{{ section.relative_path }}"><code>content/{{ section.relative_path }}</code></a></footer>
+{% endif %}
 </body>
 </html>

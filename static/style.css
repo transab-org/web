@@ -1,4 +1,93 @@
-:root { color-scheme: light dark; }
-body { max-width: 42rem; margin: 0 auto; padding: 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }
-header a { font-weight: 700; text-decoration: none; color: inherit; }
-img { max-width: 100%; height: auto; }
+/* Follows the system light or dark setting. Text and links are 7:1 or better
+   against the background in both (WCAG AAA). */
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --surface: #f2f3f5;
+  --text: #1b1b1f;
+  --link: #0a4b78;
+  --visited: #6a2a73;
+  --border: #767680;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15161a;
+    --surface: #23252b;
+    --text: #ececf0;
+    --link: #5bcefa;
+    --visited: #f5a9b8;
+    --border: #8c8c98;
+  }
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Sizes are in rem, so the browser's own text size setting works. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.1875rem/1.6 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+/* The same blue as the logo, across the whole screen. */
+header { background: #0000f8; }
+header a { display: block; }
+header a:focus-visible { outline-color: #fff; outline-offset: -3px; }
+/* The first and last blocks of the logo continue outside its viewBox, so they
+   reach the edges of the screen. The height sets the size of the letters. */
+header img { display: block; width: 100%; height: calc(min(100vw, 30rem) * 86 / 340); }
+
+main, footer {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* The space above the rule is the margin of the last paragraph. */
+main { padding-bottom: 0; }
+main + hr { margin: 0; }
+
+/* The source file of the page. */
+footer { padding-block: 1rem; font-size: 1rem; }
+footer code { padding: 0; background: none; }
+
+h1, h2, h3, h4 { margin: 2em 0 0.5em; line-height: 1.25; text-wrap: balance; }
+h1 { margin-top: 0; font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1875rem; }
+
+p, ul, ol, dl, blockquote, pre, table, figure { margin: 0 0 1.25em; }
+ul, ol { padding-left: 1.5em; }
+li { margin-bottom: 0.4em; }
+dt { font-weight: 700; }
+dd { margin: 0 0 0.75em 1.5em; }
+
+a { color: var(--link); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 0.16em; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+blockquote { padding-left: 1em; border-left: 4px solid var(--border); }
+hr { margin: 2.5em 0; border: 0; border-top: 1px solid var(--border); }
+
+code, pre { font-family: ui-monospace, monospace; font-size: 0.9em; background: var(--surface); }
+code { padding: 0.1em 0.3em; }
+pre { padding: 1em; overflow-x: auto; }
+pre code { padding: 0; font-size: 1em; }
+
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: 0.5em 0.75em; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface); }
+
+img, svg, video { max-width: 100%; height: auto; }
+
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  a, a:visited { color: #000; }
+}

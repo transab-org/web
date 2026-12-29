@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
     <h1>{{ section.title }}</h1>
-    {{ section.content | safe }}
+    {# Relative, so a visitor stays on the domain they came to. #}
+    {{ section.content | replace(from=`href="` ~ config.base_url ~ `/`, to=`href="/`) | safe }}
 {% endblock content %}
