@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v={{ get_hash(path="style.css", sha_type=256) | truncate(length=12, end="") }}">
 </head>
 <body>
-  <header><a href="/"><img src="/logo.svg" alt="Trans AB" width="340" height="86"></a></header>
+  <header><a href="/"><img src="/logo.svg?v={{ get_hash(path="logo.svg", sha_type=256) | truncate(length=12, end="") }}" alt="Trans AB" width="340" height="86"></a></header>
   <main>
 {% block content %}{% endblock content %}
   </main>
