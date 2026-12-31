@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ config.extra.taxonomy_titles[taxonomy.name] }} | {{ config.title }}{% endblock title %}
+{% block content %}
+    <h1>{{ config.extra.taxonomy_titles[taxonomy.name] }}</h1>
+    <ul>
+{% for term in terms %}
+      <li><a href="{{ term.path }}">{{ config.extra.labels[taxonomy.name][term.name] }}</a></li>
+{% endfor %}
+    </ul>
+{% endblock content %}

@@ -52,9 +52,26 @@ main, footer {
 main { padding-bottom: 0; }
 main + hr { margin: 0; }
 
+.breadcrumb ol { display: flex; flex-wrap: wrap; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: 1rem; }
+.breadcrumb li { margin: 0; min-width: 0; }
+/* The empty alt text keeps screen readers from reading the slash. */
+.breadcrumb li + li::before { content: "/"; content: "/" / ""; margin: 0 0.5em; color: var(--border); }
+
+/* One line per taxonomy: its name, then the labels. */
+.labels { margin-top: 2em; font-size: 1rem; }
+.labels div { display: flex; flex-wrap: wrap; gap: 0 0.4em; }
+.labels dd { margin: 0; }
+
 /* The source file of the page. */
 footer { padding-block: 1rem; font-size: 1rem; }
 footer code { padding: 0; background: none; }
+
+/* The parent on the left, its links beside it. Stacked on a narrow screen. */
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1.25em; }
+footer nav > a { flex: 0 0 11rem; font-weight: 700; }
+footer nav ul { display: flex; flex: 1 1 16rem; flex-wrap: wrap; gap: 0 1.25rem; margin: 0; padding: 0; list-style: none; }
+footer nav li { min-width: 0; }
+footer [aria-current] { font-weight: 700; }
 
 h1, h2, h3, h4 { margin: 2em 0 0.5em; line-height: 1.25; text-wrap: balance; }
 h1 { margin-top: 0; font-size: 2rem; }

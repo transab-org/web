@@ -9,13 +9,71 @@
 <body>
   <header><a href="/"><img src="/logo.svg?v={{ get_hash(path="logo.svg", sha_type=256) | truncate(length=12, end="") }}" alt="Trans AB" width="340" height="86"></a></header>
   <main>
+{# Breadcrumb. Not on the home page or the 404. An untitled step shows its folder or file name. #}
+{% if page is defined %}{% set here = page %}{% elif section is defined %}{% set here = section %}{% endif %}
+{% if here is defined and here.path != "/" %}
+    <nav class="breadcrumb">
+      <ol>
+{% for path in here.ancestors %}
+{% set step = get_section(path=path, metadata_only=true) %}
+        <li><a href="{{ step.path }}">{% if step.title %}{{ step.title }}{% else %}{{ step.components | last }}{% endif %}</a></li>
+{% endfor %}
+        <li aria-current="page">{% if here.title %}{{ here.title }}{% else %}{{ here.components | last }}{% endif %}</li>
+      </ol>
+    </nav>
+{% elif taxonomy is defined %}
+    <nav class="breadcrumb">
+      <ol>
+        <li><a href="/">{{ config.title }}</a></li>
+{% if term is defined %}
+        <li><a href="/{{ taxonomy.name }}/">{{ config.extra.taxonomy_titles[taxonomy.name] }}</a></li>
+        <li aria-current="page">{{ config.extra.labels[taxonomy.name][term.name] }}</li>
+{% else %}
+        <li aria-current="page">{{ config.extra.taxonomy_titles[taxonomy.name] }}</li>
+{% endif %}
+      </ol>
+    </nav>
+{% endif %}
 {% block content %}{% endblock content %}
   </main>
   <hr />
-{% if page is defined %}
-  <footer><a href="{{ config.extra.source_url }}/content/{{ page.relative_path }}"><code>content/{{ page.relative_path }}</code></a></footer>
-{% elif section is defined %}
-  <footer><a href="{{ config.extra.source_url }}/content/{{ section.relative_path }}"><code>content/{{ section.relative_path }}</code></a></footer>
+  <footer>
+{# The areas, then the children of the current page. Each list is labelled with
+   the title of its parent. #}
+{% set root = get_section(path="_index.md", metadata_only=true) %}
+{% if root.subsections %}
+    <nav aria-labelledby="nav-areas">
+      <a id="nav-areas" href="/">{{ config.title }}</a>
+      <ul>
+{% for path in root.subsections %}
+{% set area = get_section(path=path, metadata_only=true) %}
+        <li><a href="{{ area.path }}"{% if current_path is defined and current_path == area.path %} aria-current="page"{% endif %}>{% if area.title %}{{ area.title }}{% else %}{{ area.path }}{% endif %}</a></li>
+{% endfor %}
+      </ul>
+    </nav>
 {% endif %}
+{# Not on the home page: its children are the areas. #}
+{% if section is defined and section.path != "/" %}
+{% if section.subsections or section.pages %}
+    <nav aria-labelledby="nav-children">
+      <a id="nav-children" href="{{ section.path }}" aria-current="page">{% if section.title %}{{ section.title }}{% else %}{{ section.path }}{% endif %}</a>
+      <ul>
+{% for path in section.subsections %}
+{% set child = get_section(path=path, metadata_only=true) %}
+        <li><a href="{{ child.path }}">{% if child.title %}{{ child.title }}{% else %}{{ child.path }}{% endif %}</a></li>
+{% endfor %}
+{% for item in section.pages %}
+        <li><a href="{{ item.path }}">{% if item.title %}{{ item.title }}{% else %}{{ item.path }}{% endif %}</a></li>
+{% endfor %}
+      </ul>
+    </nav>
+{% endif %}
+{% endif %}
+{% if page is defined %}
+    📜 Edit me: <a href="{{ config.extra.source_url }}/content/{{ page.relative_path }}"><code>content/{{ page.relative_path }}</code></a>
+{% elif section is defined %}
+    📜 Edit me: <a href="{{ config.extra.source_url }}/content/{{ section.relative_path }}"><code>content/{{ section.relative_path }}</code></a>
+{% endif %}
+  </footer>
 </body>
 </html>

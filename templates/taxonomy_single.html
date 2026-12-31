@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ config.extra.labels[taxonomy.name][term.name] }} | {{ config.title }}{% endblock title %}
+{% block content %}
+    <h1>{{ config.extra.labels[taxonomy.name][term.name] }}</h1>
+{# Titles repeat across areas, so each entry is its whole breadcrumb, less the
+   home page. Sections and pages are gathered first, to sort them as one list. #}
+{% set_global rows = [] %}
+{# Sections can't have labels, so a country finds its folders by name. #}
+{% if taxonomy.name == "country" %}
+{% set root = get_section(path="_index.md", metadata_only=true) %}
+{% for area_path in root.subsections %}
+{% set area = get_section(path=area_path, metadata_only=true) %}
+{% for path in area.subsections %}
+{% set place = get_section(path=path, metadata_only=true) %}
+{% if place.components | last == term.name %}
+{% set crumb = (area.title or area.components | last) ~ " / " ~ (place.title or place.components | last) %}
+{% set_global rows = [...rows, {"key": crumb | lower, "crumb": crumb, "path": place.path}] %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% endif %}
+{% for item in term.pages %}
+{% set_global crumb = "" %}
+{% for path in item.ancestors %}
+{% if path != "_index.md" %}
+{% set step = get_section(path=path, metadata_only=true) %}
+{% set_global crumb = crumb ~ (step.title or step.components | last) ~ " / " %}
+{% endif %}
+{% endfor %}
+{% set_global crumb = crumb ~ (item.title or item.components | last) %}
+{% set_global rows = [...rows, {"key": crumb | lower, "crumb": crumb, "path": item.path}] %}
+{% endfor %}
+    <ul>
+{% for row in rows | sort(attribute="key") %}
+      <li><a href="{{ row.path }}">{{ row.crumb }}</a></li>
+{% endfor %}
+    </ul>
+{% endblock content %}
