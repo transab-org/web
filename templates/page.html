@@ -1,9 +1,30 @@
 {% extends "base.html" %}
 {% block title %}{% if page.title %}{{ page.title }} | {% endif %}{{ config.title }}{% endblock title %}
 {% block content %}
+{# Labels must be on the lists in zola.toml. #}
+{% for kind in ["country", "transition-path"] %}
+{% for label in page.taxonomies[kind] | default(value=[]) %}
+{% if config.extra.labels[kind][label] is not defined %}{{ throw(message=page.relative_path ~ ": " ~ kind ~ " \"" ~ label ~ "\" is not in extra.labels." ~ kind ~ " in zola.toml") }}{% endif %}
+{% endfor %}
+{% endfor %}
 {% if page.title %}
     <h1>{{ page.title }}</h1>
 {% endif %}
     {# Relative, so a visitor stays on the domain they came to. #}
-    {{ page.content | replace(from=`href="` ~ config.base_url ~ `/`, to=`href="/`) | safe }}
+    {{ page.content | replace(from=`href="` ~ config.base_url ~ `/`, to=`href="/`) | replace(from=`src="` ~ config.base_url ~ `/`, to=`src="/`) | safe }}
+{% if page.taxonomies %}
+    <dl class="labels">
+{% for kind in ["country", "transition-path"] %}
+{% if page.taxonomies[kind] is defined %}
+      <div>
+        <dt>{{ config.extra.taxonomy_titles[kind] }}:</dt>
+{% for label in page.taxonomies[kind] %}
+{% set term = get_taxonomy_term(kind=kind, term=label, include_pages=false) %}
+        <dd><a href="{{ term.path }}">{{ config.extra.labels[kind][label] }}</a>{% if not loop.last %},{% endif %}</dd>
+{% endfor %}
+      </div>
+{% endif %}
+{% endfor %}
+    </dl>
+{% endif %}
 {% endblock content %}

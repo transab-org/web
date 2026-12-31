@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{# Every area and place. The footer lists what is one level below. #}
+{% block title %}{% if section.title %}{{ section.title }} | {% endif %}{{ config.title }}{% endblock title %}
+{% block content %}
+{% if section.title %}
+    <h1>{{ section.title }}</h1>
+{% endif %}
+    {# Relative, so a visitor stays on the domain they came to. #}
+    {{ section.content | replace(from=`href="` ~ config.base_url ~ `/`, to=`href="/`) | replace(from=`src="` ~ config.base_url ~ `/`, to=`src="/`) | safe }}
+{% endblock content %}

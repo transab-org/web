@@ -1,0 +1,15 @@
+{# Overrides Zola's built-in redirect page, so a visitor stays on the domain they
+   came to. Zola gives it only "url", hence base_url from zola.toml again here. #}
+{% set target = url | replace(from="https://transab.org/", to="/") %}
+<!doctype html>
+<meta charset="utf-8">
+<title>Redirect</title>
+<script>
+  const target = "{{ target | safe }}";
+  const hash = window.location.hash || "";
+  window.location.replace(target + hash);
+</script>
+<noscript>
+  <meta http-equiv="refresh" content="0; url={{ target | safe }}">
+</noscript>
+<p><a href="{{ target | safe }}">Click here</a> to be redirected.</p>
