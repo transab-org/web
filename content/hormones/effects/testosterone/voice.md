@@ -1,9 +1,8 @@
 +++
 title = "Voice"
-draft = true
 
 [taxonomies]
 transition-path = ["ftm", "non-binary"]
 +++
 
-Text goes here.
+***This page is a stub, you are encouraged to expand it.***

@@ -2,7 +2,7 @@
 title = "Surgery"
 +++
 
-***This page is a stub, until someone expands it.***
+***This page is a stub, you are encouraged to expand it.***
 
 Only a minority of trans people seek or obtain surgery - you are trans enough without gender affirming surgery - and the surgery sought varies by individual.
 
