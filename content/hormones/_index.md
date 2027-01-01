@@ -2,6 +2,8 @@
 title = "Hormones"
 +++
 
+***This page is a stub, you are encouraged to expand it.***
+
 Hormones, especially oestrogen and testosterone, influence the majority of how we physically and emotionally develop... these are produced by ovaries and testes naturally and ofc we are born with these according to our sex at birth (which is not binary).
 
 Medical transition is the act of adding the hormones that align with your gender and suppressing the hormones that align with born sex. Blockers are the suppressing medications, and "T blockers" will block testosterone, etc. The body is amazing and hormones are amazing, if you have enough of either hormone than the brain will turn off production of hormones, which makes it possible to do monotherapy... just taking a higher dose of oestrogen that it naturally suppresses the testosterone.

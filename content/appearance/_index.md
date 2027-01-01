@@ -1,4 +1,3 @@
 +++
 title = "Appearance"
-draft = true
 +++

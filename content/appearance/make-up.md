@@ -1,6 +1,5 @@
 +++
 title = "Make-up"
-draft = true
 +++
 
-Text goes here.
+***This page is a stub, you are encouraged to expand it.***
